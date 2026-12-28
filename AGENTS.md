@@ -25,8 +25,11 @@ Danach wird immer gefragt, ob vorher eine Testkopie unter einem eigenen Link ver
 
 ## Nach einer Veröffentlichung
 
-1. Zuerst versuchen, den Stand der Veröffentlichung direkt über GitHub zu verfolgen. Falls das GitHub-Tool später eine Funktion bekommt, um GitHub Actions zu beobachten, wird diese genutzt.
-2. Falls das nicht geht, wird die Seite per Abruf geprüft, bis die Änderung sichtbar ist.
+1. Zuerst die letzten Läufe der Workflow-Veröffentlichung ("pages build and deployment") über das GitHub-Tool abrufen (Workflow-Läufe auflisten, Repo `8BitJonny/efd-seiten`).
+   - Ist der neueste Lauf noch in Arbeit, nach kurzer Zeit erneut prüfen, bis er abgeschlossen ist.
+   - Ist der Lauf erfolgreich (`success`), gilt die Veröffentlichung als fertig.
+   - Ist der Lauf fehlgeschlagen, die Logs des Laufs abrufen, die Ursache klären und der Person in einfacher Sprache erklären.
+2. Danach die Seite per Abruf prüfen, bis die Änderung sichtbar ist. Das gilt auch dann, wenn GitHub meldet, dass alles fertig ist.
 3. Danach wird der Person ein direkter Link über lernegutzuleben.de gegeben, z. B. `https://www.lernegutzuleben.de/version2`.
 
 ## Sprache bei Rückfragen

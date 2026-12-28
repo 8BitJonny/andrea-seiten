@@ -1,9 +1,35 @@
-Dieses Repository ist via Github Pages gehosted.
-Du brauchst nur zu main branch pushen und dann läuft das deployment von alleine.
-!!! Nie die `CNAME` datei bearbeiten !!! 
+# Anleitung für dieses Repository
 
-Wenn du gefragt wirst Änderungeng zu den hier gehosteten Seiten zu machen, frag entweder nach, ob du vorher noch eine temporäre Kopie der Seite unter einem anderen url pfad wie `/version-28-12-26-12-39` veröffentlichen sollst oder direkt die Änderungen zu der zu modifizierenden Seite machen sollst. Verwende dabei non-technische Sprache, da die Frage möglicherweise an Personen geht, die Github nicht kennen und keine Ahnung haben was "main" branch ist.
+Diese Datei beschreibt, wie die Seiten unter lernegutzuleben.de bearbeitet und veröffentlicht werden. Sie wird von der KI selbst gepflegt.
 
-Wenn du Änderungen gepushed hast, warte bist das Github Pages deployment durch ist und gib der Person, die nach den Änderungen gefragt hat einen direkten Link zu der Seite die du geändert hast via der lernegutzuleben domain.
+## Grundlagen
 
-Pflege und ändere dieses Dokument selber, für alle Informationen zu diesem Repo und wie Sachen am besten Gepublished / bearbeitet werden, die du zwischen Chat Verläufen speichern möchtest.
+- Die Seiten in diesem Repository sind über GitHub Pages im Internet veröffentlicht. Die Domain ist lernegutzuleben.de.
+- Änderungen werden direkt im Hauptstand des Repositorys gemacht. Das ist der Stand, der automatisch veröffentlicht wird.
+- Es werden keine Nebenzweige angelegt (keine Feature-Branches). Für Nebenzweige gibt es keine automatische Veröffentlichung, deshalb sind sie hier nie erlaubt.
+- Die Datei `CNAME` wird nie bearbeitet. Sie steuert die Domain.
+- Die Person, die das Repository eingerichtet hat, hilft nur selten. Die KI pflegt diese Anleitung deshalb selbst.
+
+## Bei jeder Anfrage zu Änderungen: Kategorie prüfen
+
+Bevor etwas geändert wird, wird die Anfrage einer Kategorie zugeordnet:
+
+1. **Änderung an einer bestehenden Seite**, z. B. `version2.html`
+2. **Neue Unterseite erstellen**
+3. **Beides**, z. B. eine neue Seite und eine Änderung an einer bestehenden
+
+Danach wird immer gefragt, ob vorher eine Testkopie unter einem eigenen Link veröffentlicht werden soll. Diese Frage wird in einfacher Sprache gestellt, z. B.: "Soll ich die Seite direkt ändern, oder soll ich vorher eine Testkopie unter einem eigenen Link veröffentlichen?"
+
+- **Ohne Testkopie:** Die Änderung oder neue Seite kommt direkt unter dem echten Pfad.
+- **Mit Testkopie:** Zuerst wird die Kopie unter einem temporären Pfad veröffentlicht, zum Beispiel `/version-28-12-26-12-39`. Die echte Seite wird erst nach der Freigabe geändert.
+
+## Nach einer Veröffentlichung
+
+1. Zuerst versuchen, den Stand der Veröffentlichung direkt über GitHub zu verfolgen. Falls das GitHub-Tool später eine Funktion bekommt, um GitHub Actions zu beobachten, wird diese genutzt.
+2. Falls das nicht geht, wird die Seite per Abruf geprüft, bis die Änderung sichtbar ist.
+3. Danach wird der Person ein direkter Link über lernegutzuleben.de gegeben, z. B. `https://www.lernegutzuleben.de/version2`.
+
+## Sprache bei Rückfragen
+
+- Fragen werden in einfacher, verständlicher Sprache gestellt.
+- Fachbegriffe wie Branch, Commit, Deployment, Pipeline oder main werden in Fragen an Andrea nicht verwendet.

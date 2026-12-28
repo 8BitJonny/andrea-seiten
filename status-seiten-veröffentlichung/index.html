@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Status der Veröffentlichung</title>
+<style>
+  :root { --bg:#f9f9f9; --card:#fff; --text:#212121; --muted:#666; --ok:#2e7d32; --run:#e65100; --fail:#c62828; --line:#e3e3e3; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  main { max-width: 720px; margin: 0 auto; padding: 2rem 1rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+  .sub { color: var(--muted); margin: 0 0 1.5rem; font-size: .95rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: .25rem; }
+  .title { font-weight: 600; word-break: break-word; }
+  .meta { color: var(--muted); font-size: .9rem; margin-top: .25rem; }
+  .badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 600; color: #fff; margin-right: .4rem; }
+  .ok { background: var(--ok); } .run { background: var(--run); } .fail { background: var(--fail); } .idle { background: var(--muted); }
+  .dot { display:inline-block; width:.6rem; height:.6rem; border-radius:50%; background: var(--run); margin-right:.4rem; vertical-align: middle; }
+  .dot.pulse { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  .error { color: var(--fail); }
+  footer { color: var(--muted); font-size: .85rem; margin-top: 1.5rem; }
+  a { color: #0d47a1; }
+  @media (prefers-reduced-motion: reduce) { .dot.pulse { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Status der Veröffentlichung</h1>
+  <p class="sub">Welche Version gerade live ist und ob eine neue gerade veröffentlicht wird.</p>
+
+  <section class="card" aria-live="polite">
+    <div class="label">Gerade live</div>
+    <div id="live"><span class="meta">Lade …</span></div>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <div class="label">Läuft gerade</div>
+    <div id="running"><span class="meta">Lade …</span></div>
+  </section>
+
+  <section class="card">
+    <div class="label">Letzte Läufe</div>
+    <ul id="history" style="list-style:none;padding:0;margin:0;"></ul>
+  </section>
+
+  <footer>
+    Aktualisiert: <span id="updated">–</span> · Automatisch alle 20 Sekunden ·
+    <a href="https://github.com/8BitJonny/efd-seiten/actions" rel="noopener">Alle Läufe auf GitHub</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var API = 'https://api.github.com/repos/8BitJonny/efd-seiten/actions/workflows/222404947/runs?per_page=10';
+  var INTERVAL_MS = 20000;
+
+  var $live = document.getElementById('live');
+  var $running = document.getElementById('running');
+  var $history = document.getElementById('history');
+  var $updated = document.getElementById('updated');
+
+  function fmt(iso) {
+    if (!iso) return '–';
+    var d = new Date(iso);
+    return d.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+
+  function titleOf(run) {
+    var msg = (run.head_commit && run.head_commit.message) || run.display_title || 'Ohne Titel';
+    return msg.split('\n')[0];
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function statusBadge(run) {
+    var inProgress = run.status !== 'completed';
+    if (inProgress) return el('span', 'badge run', 'läuft');
+    if (run.conclusion === 'success') return el('span', 'badge ok', 'erfolgreich');
+    if (run.conclusion === 'failure') return el('span', 'badge fail', 'fehlgeschlagen');
+    return el('span', 'badge idle', run.conclusion || 'unbekannt');
+  }
+
+  function card(run) {
+    var wrap = document.createDocumentFragment();
+    var title = el('div', 'title', titleOf(run));
+    var meta = el('div', 'meta', 'Lauf #' + run.run_number + ' · Commit ' + (run.head_sha || '').slice(0, 7) + ' · gestartet ' + fmt(run.run_started_at || run.created_at));
+    var badges = el('div');
+    badges.appendChild(statusBadge(run));
+    wrap.appendChild(badges);
+    wrap.appendChild(title);
+    wrap.appendChild(meta);
+    return wrap;
+  }
+
+  function render(runs) {
+    var running = runs.filter(function (r) { return r.status !== 'completed'; });
+    var finished = runs.filter(function (r) { return r.status === 'completed'; });
+    var live = finished.filter(function (r) { return r.conclusion === 'success'; })[0];
+
+    $live.innerHTML = '';
+    if (live) {
+      $live.appendChild(card(live));
+      var fin = el('div', 'meta', 'Fertig seit ' + fmt(live.updated_at));
+      $live.appendChild(fin);
+    } else {
+      $live.appendChild(el('span', 'meta', 'Noch keine erfolgreiche Veröffentlichung gefunden.'));
+    }
+
+    $running.innerHTML = '';
+    if (running.length) {
+      running.forEach(function (r) {
+        var c = card(r);
+        var dot = el('span', 'dot pulse');
+        var first = c.firstChild;
+        first.insertBefore(dot, first.firstChild);
+        $running.appendChild(c);
+      });
+    } else {
+      $running.appendChild(el('span', 'meta', 'Gerade läuft nichts.'));
+    }
+
+    $history.innerHTML = '';
+    runs.slice(0, 6).forEach(function (r) {
+      var li = el('li', null);
+      li.style.padding = '.5rem 0';
+      li.style.borderTop = '1px solid var(--line)';
+      var line = el('div');
+      line.appendChild(statusBadge(r));
+      line.appendChild(el('span', 'title', titleOf(r)));
+      li.appendChild(line);
+      li.appendChild(el('div', 'meta', '#' + r.run_number + ' · ' + fmt(r.updated_at)));
+      $history.appendChild(li);
+    });
+
+    $updated.textContent = fmt(new Date().toISOString());
+  }
+
+  function showError(msg) {
+    $live.innerHTML = '';
+    $live.appendChild(el('span', 'error', msg));
+    $updated.textContent = 'Fehler beim Abruf';
+  }
+
+  function load() {
+    fetch(API, { headers: { 'Accept': 'application/vnd.github+json' }, cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('GitHub antwortet mit Status ' + res.status + '. Bitte später erneut versuchen.');
+        return res.json();
+      })
+      .then(function (data) { render(data.workflow_runs || []); })
+      .catch(function (err) { showError(err.message || 'Abruf fehlgeschlagen.'); });
+  }
+
+  load();
+  setInterval(load, INTERVAL_MS);
+})();
+</script>
+</body>
+</html>

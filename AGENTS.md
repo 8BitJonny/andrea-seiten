@@ -32,6 +32,12 @@ Danach wird immer gefragt, ob vorher eine Testkopie unter einem eigenen Link ver
 2. Danach die Seite per Abruf prüfen, bis die Änderung sichtbar ist. Das gilt auch dann, wenn GitHub meldet, dass alles fertig ist.
 3. Danach wird der Person ein direkter Link über lernegutzuleben.de gegeben, z. B. `https://www.lernegutzuleben.de/version2`.
 
+## Aufräumen alter Testkopien
+
+- Temporäre Testkopien (z. B. `/version-28-12-26-12-39`) bleiben nicht ewig im Repo liegen.
+- Wenn sich Testkopien häufen oder das Repo zu groß wird (z. B. Warnung von GitHub oder langsame Veröffentlichung), frage ich aktiv nach, welche alten Testkopien aufgeräumt werden können. Das gilt auch dann, wenn ich beim Anlegen einer neuen Testkopie merke, dass ältere nicht mehr gebraucht werden.
+- Nichts wird ohne Rückfrage gelöscht. Die echten Seiten (z. B. `version2.html`, `index.html`) werden nie entfernt.
+
 ## Sprache bei Rückfragen
 
 - Fragen werden in einfacher, verständlicher Sprache gestellt.

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impuls bekommen | Energie für Dich</title>
+<meta name="description" content="Zieh eine Impulskarte und nimm dir einen kleinen Gedanken und eine Übung für heute mit.">
+<style>
+  :root {
+    --wasser: #1f4e5f;
+    --wasser-hell: #2f6f82;
+    --sand: #f6efe3;
+    --sand-dunkel: #e8dcc6;
+    --wind: #8fb8c4;
+    --text: #22333b;
+    --akzent: #c9824a;
+    --karte: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    color: var(--text);
+    background: var(--sand);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+  header { text-align: center; margin-bottom: 2rem; }
+  .kicker {
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wasser-hell);
+    margin: 0 0 0.5rem;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+    color: var(--wasser);
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+  }
+  .lead { margin: 0 auto; max-width: 30rem; color: #3d5159; }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .karte {
+    width: 100%;
+    max-width: 440px;
+    min-height: 300px;
+    background: var(--karte);
+    border: 1px solid var(--sand-dunkel);
+    border-radius: 18px;
+    box-shadow: 0 14px 34px rgba(31, 78, 95, 0.14);
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .karte::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--wind), var(--wasser-hell));
+  }
+  .karte-nr {
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 0.8rem;
+    color: #6b7d84;
+    margin: 0 0 0.5rem;
+  }
+  .karte-titel {
+    font-size: 1.5rem;
+    color: var(--wasser);
+    margin: 0 0 0.9rem;
+    font-weight: 600;
+  }
+  .karte-frage {
+    font-size: 1.12rem;
+    margin: 0 0 1.1rem;
+    font-style: italic;
+  }
+  .karte-uebung {
+    font-size: 0.98rem;
+    background: var(--sand);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    margin: 0;
+  }
+  .karte-uebung strong { color: var(--akzent); font-family: "Inter", Arial, sans-serif; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 0.25rem; }
+  .platzhalter { color: #6b7d84; text-align: center; margin: 0; }
+
+  .karte.zieht { animation: einblenden 0.5s ease-out; }
+  @keyframes einblenden {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  button {
+    font: inherit;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 999px;
+    padding: 0.9rem 2.1rem;
+    cursor: pointer;
+    background: var(--wasser);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(31, 78, 95, 0.25);
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  button:hover { background: var(--wasser-hell); }
+  button:active { transform: translateY(1px); }
+  button:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; }
+  button:disabled { opacity: 0.6; cursor: wait; }
+  .sekundaer {
+    background: transparent;
+    color: var(--wasser);
+    box-shadow: none;
+    border: 2px solid var(--wasser);
+    padding: 0.7rem 1.5rem;
+  }
+  .sekundaer:hover { background: rgba(31, 78, 95, 0.08); }
+
+  .status {
+    min-height: 1.4rem;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 0.85rem;
+    color: #5d6f76;
+    text-align: center;
+    margin: 0;
+  }
+
+  .hinweis {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sand-dunkel);
+    font-size: 0.95rem;
+    color: #3d5159;
+    text-align: center;
+  }
+  .hinweis p { margin: 0.4rem 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .karte.zieht { animation: none; }
+    button { transition: none; }
+  }
+  @media (max-width: 420px) {
+    .karte { padding: 1.5rem 1.2rem; min-height: 260px; }
+    .karte-titel { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="kicker">Energie für Dich</p>
+    <h1>Impuls bekommen</h1>
+    <p class="lead">Atme einmal tief durch, konzentriere dich auf eine Frage, die dir gerade wichtig ist, und zieh dann eine Karte. Sie muss nicht perfekt passen. Oft zeigt gerade der unpassende Impuls etwas Neues.</p>
+  </header>
+
+  <section class="stage" aria-live="polite">
+    <article class="karte" id="karte" aria-label="Impulskarte">
+      <p class="platzhalter" id="platzhalter">Deine Karte wartet auf dich.</p>
+    </article>
+
+    <button type="button" id="ziehen">Karte ziehen</button>
+    <button type="button" id="nochmal" class="sekundaer" hidden>Noch eine Karte</button>
+    <p class="status" id="status"></p>
+  </section>
+
+  <section class="hinweis">
+    <p>Du möchtest die Impulse nicht allein gehen?</p>
+    <p>Dann lass uns in einem Gespräch schauen, was dich gerade bewegt.</p>
+  </section>
+</main>
+
+<script>
+  const KARTEN = [
+    {
+      titel: "Der Blick von außen",
+      frage: "Was würde ein Mensch, der dich gut kennt und dir wohlwill, gerade zu deiner Situation sagen?",
+      uebung: "Schreib diesen Satz auf eine Karte und lies ihn am Abend noch einmal."
+    },
+    {
+      titel: "Die Brille wechseln",
+      frage: "Welche Geschichte erzählst du dir über das, was gerade passiert? Gibt es eine zweite, die genauso wahr sein könnte?",
+      uebung: "Formuliere deine Geschichte einmal neu, als wärst du die Beobachterin am Strand."
+    },
+    {
+      titel: "Der Kreis der Menschen",
+      frage: "Wer aus deinem Netzwerk gibt dir Kraft, und wen kannst du heute um etwas bitten?",
+      uebung: "Schreib einer Person eine kurze Nachricht, die nichts will außer Verbindung."
+    },
+    {
+      titel: "Was liegt in deiner Hand?",
+      frage: "Stell dir den Kreis vor: Was liegt in deinem Einflussbereich, was nicht?",
+      uebung: "Notiere drei Dinge, die du heute beeinflussen kannst. Erledige eines davon."
+    },
+    {
+      titel: "Der Wind dreht",
+      frage: "Wo hast du zuletzt erlebt, dass sich etwas von allein zum Guten gewendet hat?",
+      uebung: "Erinnere dich an diesen Moment und spüre nach, was du damals gebraucht hast."
+    },
+    {
+      titel: "Die Welle kommt und geht",
+      frage: "Was ist ein Gefühl, das gerade stark ist, aber nicht für immer bleiben muss?",
+      uebung: "Benenne das Gefühl laut und beobachte eine Minute lang, wie es sich verändert."
+    },
+    {
+      titel: "Die kleine Gewohnheit",
+      frage: "Welche winzige Handlung würde dich morgen schon ein Stück näher an dein Ziel bringen?",
+      uebung: "Plane genau einen Schritt, der nicht länger als zehn Minuten dauert."
+    },
+    {
+      titel: "Der stille Hafen",
+      frage: "Wann hast du dir zuletzt Zeit genommen, ohne etwas leisten zu müssen?",
+      uebung: "Gönn dir heute zehn Minuten ohne Bildschirm und ohne To-do-Liste."
+    },
+    {
+      titel: "Was du nicht ändern kannst",
+      frage: "Gibt es etwas, an dem du gerade ziehst, das sich nicht bewegen lässt?",
+      uebung: "Sag innerlich: Das darf so sein, und schau, was dann an Kraft frei wird."
+    },
+    {
+      titel: "Die Frage hinter der Frage",
+      frage: "Was möchtest du eigentlich wirklich wissen, wenn du ehrlich mit dir bist?",
+      uebung: "Stell dir diese Frage einmal laut und notiere die erste Antwort, die kommt."
+    },
+    {
+      titel: "Dein Maßstab",
+      frage: "Nach welchen Werten möchtest du heute handeln, unabhängig davon, was andere erwarten?",
+      uebung: "Wähle einen Wert und setze ihn in einer kleinen Entscheidung um."
+    },
+    {
+      titel: "Das Glas ist halb",
+      frage: "Was ist an dieser Situation schon gut, auch wenn es nur ein kleiner Teil ist?",
+      uebung: "Nenne drei Dinge aus dieser Woche, für die du heute dankbar bist."
+    },
+    {
+      titel: "Wir sind viele",
+      frage: "Mit wem teilst du gerade ähnliche Herausforderungen, ohne es zu wissen?",
+      uebung: "Überlege, wem du von deinem Weg erzählen könntest, und setze den ersten Satz auf."
+    }
+  ];
+
+  const karteEl = document.getElementById("karte");
+  const ziehenBtn = document.getElementById("ziehen");
+  const nochmalBtn = document.getElementById("nochmal");
+  const statusEl = document.getElementById("status");
+
+  let stapel = [];
+  let letzteIndex = -1;
+
+  function mischen(liste) {
+    const kopie = liste.slice();
+    for (let i = kopie.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [kopie[i], kopie[j]] = [kopie[j], kopie[i]];
+    }
+    return kopie;
+  }
+
+  function naechsteKarte() {
+    if (stapel.length === 0) {
+      stapel = mischen(KARTEN.map((_, i) => i));
+      if (stapel[0] === letzteIndex && stapel.length > 1) {
+        stapel.push(stapel.shift());
+      }
+      statusEl.textContent = "Du hast alle Karten gesehen. Der Stapel wurde neu gemischt.";
+    }
+    return stapel.shift();
+  }
+
+  function zeigeKarte(index, nummer) {
+    const k = KARTEN[index];
+    karteEl.innerHTML = "";
+    karteEl.classList.remove("zieht");
+    void karteEl.offsetWidth;
+    karteEl.classList.add("zieht");
+
+    const nr = document.createElement("p");
+    nr.className = "karte-nr";
+    nr.textContent = "Karte " + nummer + " von " + KARTEN.length;
+
+    const titel = document.createElement("h2");
+    titel.className = "karte-titel";
+    titel.textContent = k.titel;
+
+    const frage = document.createElement("p");
+    frage.className = "karte-frage";
+    frage.textContent = k.frage;
+
+    const uebung = document.createElement("p");
+    uebung.className = "karte-uebung";
+    const label = document.createElement("strong");
+    label.textContent = "Übung für heute";
+    uebung.appendChild(label);
+    uebung.appendChild(document.createTextNode(k.uebung));
+
+    karteEl.append(nr, titel, frage, uebung);
+    letzteIndex = index;
+  }
+
+  let zaehler = 0;
+  function ziehen() {
+    ziehenBtn.disabled = true;
+    statusEl.textContent = "Die Karte wird gemischt ...";
+    const zeitpunkt = 450 + Math.random() * 300;
+    setTimeout(() => {
+      const index = naechsteKarte();
+      zaehler = (zaehler % KARTEN.length) + 1;
+      zeigeKarte(index, zaehler);
+      ziehenBtn.hidden = true;
+      nochmalBtn.hidden = false;
+      nochmalBtn.focus();
+      if (!statusEl.textContent.startsWith("Du hast")) {
+        statusEl.textContent = "Nimm dir einen Moment für diese Karte.";
+      }
+      ziehenBtn.disabled = false;
+    }, zeitpunkt);
+  }
+
+  ziehenBtn.addEventListener("click", ziehen);
+  nochmalBtn.addEventListener("click", () => {
+    nochmalBtn.hidden = true;
+    ziehenBtn.hidden = false;
+    statusEl.textContent = "";
+    ziehen();
+  });
+</script>
+</body>
+</html>

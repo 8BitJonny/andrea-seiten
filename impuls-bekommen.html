@@ -102,6 +102,7 @@
   }
   .karte-uebung strong { color: var(--akzent); font-family: "Inter", Arial, sans-serif; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 0.25rem; }
   .platzhalter { color: #6b7d84; text-align: center; margin: 0; }
+  .karte-vortext { font-size: 0.92rem; color: #4a6169; margin: 0 0 0.9rem; border-left: 3px solid var(--wind); padding-left: 0.7rem; }
 
   .karte.zieht { animation: einblenden 0.5s ease-out; }
   @keyframes einblenden {
@@ -169,13 +170,13 @@
 <main class="wrap">
   <header>
     <p class="kicker">Energie für Dich</p>
-    <h1>Impuls bekommen</h1>
-    <p class="lead">Atme einmal tief durch, konzentriere dich auf eine Frage, die dir gerade wichtig ist, und zieh dann eine Karte. Sie muss nicht perfekt passen. Oft zeigt gerade der unpassende Impuls etwas Neues.</p>
+    <h1>Deine Impulse<br>für<br>mehr Energie für Dich</h1>
+    <p class="lead">Atme einmal tief durch, konzentriere Dich auf eine Frage, die Dir gerade wichtig ist, und zieh dann eine Karte. Sie muss nicht perfekt passen. Oft zeigt gerade der unpassende Impuls etwas Neues.</p>
   </header>
 
   <section class="stage" aria-live="polite">
     <article class="karte" id="karte" aria-label="Impulskarte">
-      <p class="platzhalter" id="platzhalter">Deine Karte wartet auf dich.</p>
+      <p class="platzhalter" id="platzhalter">Deine Karte wartet auf Dich.</p>
     </article>
 
     <button type="button" id="ziehen">Karte ziehen</button>
@@ -185,36 +186,36 @@
 
   <section class="hinweis">
     <p>Du möchtest die Impulse nicht allein gehen?</p>
-    <p>Dann lass uns in einem Gespräch schauen, was dich gerade bewegt.</p>
+    <p>Dann lass uns in einem Gespräch schauen, was Dich gerade bewegt.</p>
   </section>
 </main>
 
 <script>
   const KARTEN = [
     {
-      titel: "Du trägst mehr, als du zeigst",
-      frage: "Du hast schon so viel gemeistert, und du stehst trotzdem jeden Tag wieder auf. Das ist beeindruckend.",
-      uebung: "Schreib dir heute einen Satz auf, den du dir selbst gern sagen würdest."
+      titel: "Du trägst mehr, als Du zeigst",
+      frage: "Du hast schon so viel gemeistert, und Du stehst trotzdem jeden Tag wieder auf. Das ist beeindruckend.",
+      uebung: "Schreib Dir heute einen Satz auf, den Du Dir selbst gern sagen würdest."
     },
     {
       titel: "Deine ehrliche Art",
-      frage: "Du hinterfragst dich ehrlich, und dafür braucht es Mut und Tiefe.",
-      uebung: "Notiere eine Sache, auf die du heute stolz bist, auch wenn sie klein wirkt."
+      frage: "Du hinterfragst Dich ehrlich, und dafür braucht es Mut und Tiefe.",
+      uebung: "Notiere eine Sache, auf die Du heute stolz bist, auch wenn sie klein wirkt."
     },
     {
       titel: "Dein feines Gespür",
-      frage: "Du spürst, wie es anderen Menschen geht. Das macht dich zu einer wertvollen Begleiterin.",
-      uebung: "Sag einer Person heute, was du an ihr schätzt."
+      frage: "Du spürst, wie es anderen Menschen geht. Das macht Dich zu einer wertvollen Begleiterin.",
+      uebung: "Sag einer Person heute, was Du an ihr schätzt."
     },
     {
       titel: "Gewachsen durch Krisen",
-      frage: "Schwere Zeiten haben dich nicht kleiner gemacht. Sie haben dich weiser und klarer werden lassen.",
-      uebung: "Erinnere dich an eine Krise, die du gemeistert hast. Was hat dir damals geholfen?"
+      frage: "Schwere Zeiten haben Dich nicht kleiner gemacht. Sie haben Dich weiser und klarer werden lassen.",
+      uebung: "Erinnere Dich an eine Krise, die Du gemeistert hast. Was hat Dir damals geholfen?"
     },
     {
       titel: "Dein eigener Weg",
-      frage: "Du gehst deinen Weg, auch wenn er nicht geradeaus verläuft. Das zeugt von Eigenständigkeit.",
-      uebung: "Feiere heute bewusst einen kleinen Schritt, den du gegangen bist."
+      frage: "Du gehst Deinen Weg, auch wenn er nicht geradeaus verläuft. Das zeugt von Eigenständigkeit.",
+      uebung: "Feiere heute bewusst einen kleinen Schritt, den Du gegangen bist."
     },
     {
       titel: "Dein Blick für Möglichkeiten",
@@ -222,24 +223,94 @@
       uebung: "Finde heute in einer Schwierigkeit eine kleine Möglichkeit."
     },
     {
-      titel: "Auf dich ist Verlass",
-      frage: "Du hältst Wort, und Menschen können sich auf dich verlassen. Das schafft Vertrauen.",
-      uebung: "Erzähl jemandem, was dich für ihn oder sie verlässlich macht."
+      titel: "Auf Dich ist Verlass",
+      frage: "Du hältst Wort, und Menschen können sich auf Dich verlassen. Das schafft Vertrauen.",
+      uebung: "Erzähl jemandem, was Dich für ihn oder sie verlässlich macht."
     },
     {
       titel: "Die Erlaubnis zur Pause",
-      frage: "Du darfst dir Pausen nehmen. Du hast sie dir verdient, und sie machen dich nicht schwächer.",
-      uebung: "Gönn dir heute zehn Minuten ohne Leistungsanspruch."
+      frage: "Du darfst Dir Pausen nehmen. Du hast sie Dir verdient, und sie machen Dich nicht schwächer.",
+      uebung: "Gönn Dir heute zehn Minuten ohne Leistungsanspruch."
     },
     {
       titel: "Dein Sinn für das Gute",
-      frage: "Du erkennst, was gut ist, und dadurch wird dein Leben reicher.",
-      uebung: "Notiere drei Dinge, die dir in dieser Woche gutgetan haben."
+      frage: "Du erkennst, was gut ist, und dadurch wird Dein Leben reicher.",
+      uebung: "Notiere drei Dinge, die Dir in dieser Woche gutgetan haben."
     },
     {
       titel: "Deine Lernfreude",
       frage: "Du bist neugierig und lernst aus jeder Erfahrung. Diese Offenheit ist eine große Stärke.",
-      uebung: "Schreib auf, was dich in dieser Woche überrascht oder berührt hat."
+      uebung: "Schreib auf, was Dich in dieser Woche überrascht oder berührt hat."
+    },
+    {
+      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      titel: "Was ich jetzt brauche",
+      frage: "Was brauche ich jetzt gerade wirklich?",
+      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      label: "Mini-Tipp"
+    },
+    {
+      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      titel: "Was sich stimmig anfühlt",
+      frage: "Was fühlt sich heute stimmig an?",
+      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      label: "Mini-Tipp"
+    },
+    {
+      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      titel: "Was mir guttat",
+      frage: "Was hat mir heute schon gut getan?",
+      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      label: "Mini-Tipp"
+    },
+    {
+      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      titel: "Mein Gefühl oder übernommen?",
+      frage: "Ist das, was ich gerade spüre, meins – oder habe ich es übernommen?",
+      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      label: "Mini-Tipp"
+    },
+    {
+      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      titel: "Mein Akku-Stand",
+      frage: "Wie voll ist mein Akku gerade auf einer Skala von 0 bis 10?",
+      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      label: "Mini-Tipp"
+    },
+    {
+      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      titel: "Das Bedürfnis dahinter",
+      frage: "Welches Bedürfnis möchte sich hier gerade zeigen?",
+      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      label: "Mini-Tipp"
+    },
+    {
+      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      titel: "Bild und Ton",
+      frage: "Stimmt mein Bild (mein inneres Gefühl) noch mit meinem Ton (meinem Handeln) überein?",
+      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      label: "Mini-Tipp"
+    },
+    {
+      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      titel: "Der Autopilot",
+      frage: "In welchem Muster oder Autopiloten bin ich gerade unterwegs?",
+      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      label: "Mini-Tipp"
+    },
+    {
+      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      titel: "Der kleine Schritt",
+      frage: "Welchen kleinen Schritt kann ich jetzt machen, um mich besser zu fühlen?",
+      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      label: "Mini-Tipp"
+    },
+    {
+      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      titel: "Loslassen",
+      frage: "Was darf ich jetzt loslassen, um wieder bei mir anzukommen?",
+      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      label: "Mini-Tipp"
     }
   ];
 
@@ -293,11 +364,18 @@
     const uebung = document.createElement("p");
     uebung.className = "karte-uebung";
     const label = document.createElement("strong");
-    label.textContent = "Übung für heute";
+    label.textContent = k.label || "Übung für heute";
     uebung.appendChild(label);
     uebung.appendChild(document.createTextNode(k.uebung));
 
-    karteEl.append(nr, titel, frage, uebung);
+    if (k.vortext) {
+      const vt = document.createElement("p");
+      vt.className = "karte-vortext";
+      vt.textContent = k.vortext;
+      karteEl.append(nr, vt, titel, frage, uebung);
+    } else {
+      karteEl.append(nr, titel, frage, uebung);
+    }
     letzteIndex = index;
   }
 

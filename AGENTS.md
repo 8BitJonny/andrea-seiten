@@ -40,8 +40,29 @@ Danach wird immer gefragt, ob vorher eine Testkopie unter einem eigenen Link ver
 - Temporäre Testkopien (z. B. `https://www.lernegutzuleben.de/version-28-12-26-12-39`) bleiben nicht ewig im Repo liegen.
 - Wenn sich Testkopien häufen oder das Repo zu groß wird (z. B. Warnung von GitHub oder langsame Veröffentlichung), frage ich aktiv nach, welche alten Testkopien aufgeräumt werden können. Das gilt auch dann, wenn ich beim Anlegen einer neuen Testkopie merke, dass ältere nicht mehr gebraucht werden.
 - Nichts wird ohne Rückfrage gelöscht. Die echten Seiten (z. B. `https://www.lernegutzuleben.de/version2`, `https://www.lernegutzuleben.de/`) werden nie entfernt.
+- Gelöscht wird immer nur über den Workflow Dateien löschen. Wie das geht, steht im nächsten Abschnitt.
+
+## Dateien löschen: nur über den Workflow Dateien löschen
+
+Mit dem normalen Speichern lässt sich eine Datei nur anlegen oder überschreiben, nicht entfernen. Zum Entfernen gibt es den Workflow `Dateien löschen` (Datei `.github/workflows/dateien-loeschen.yml`). Er hat vier Sicherungen:
+
+- Ohne das Bestätigungswort DELETE passiert nichts.
+- Diese Einträge werden nie gelöscht: `CNAME`, `AGENTS.md`, `index.html`, `.gitignore`, alles unter `.github/` und der Ordner `status-seiten-veröffentlichung/`.
+- Ordner werden nie gelöscht, nur einzelne Dateien.
+- Mit Probelauf wird nur angezeigt, was gelöscht würde. Es wird dann nichts gespeichert.
+
+Eine Datei nie dadurch entfernen, dass sie mit leerem Inhalt überschrieben wird. Dann bleibt eine leere Seite unter der Adresse stehen. Stattdessen diesen Workflow nutzen.
+
+So gehe ich vor:
+
+1. Fragen, welche Dateien weg dürfen. Immer die volle Adresse nennen, z. B. `https://www.lernegutzuleben.de/version-28-12-26-12-39`. Ohne klares Ja wird nichts gelöscht.
+2. Erst einen Probelauf starten und der Person in einfacher Sprache sagen, was entfernt würde.
+3. Nach dem Ja den echten Lauf starten.
+4. Den Titel der Änderung nennen. Er beginnt mit dem Wort Gelöscht. Die Person sucht danach auf der Status-Seite.
+
+Technischer Weg für die KI: Werkzeug zum Starten von Workflows benutzen. Repository `8BitJonny/andrea-seiten`, Workflow `dateien-loeschen.yml`, Zweig `main`. Eingaben: `pfade` (eine Datei pro Zeile oder mit Komma getrennt, höchstens 20), `bestaetigung` gleich `DELETE`, `probelauf` gleich `true` oder `false`. Der Workflow speichert selbst und startet die Veröffentlichung automatisch neu.
 
 ## Sprache bei Rückfragen
 
 - Fragen werden in einfacher, verständlicher Sprache gestellt.
-- Fachbegriffe wie Branch, Commit, Deployment, Pipeline oder main werden in Fragen an Andrea nicht verwendet.
+- Fachbegriffe wie Branch, Commit, Deployment, Pipeline oder main werden in Fragen nicht verwendet.

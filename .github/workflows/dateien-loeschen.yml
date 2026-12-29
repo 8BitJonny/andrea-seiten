@@ -1,0 +1,189 @@
+# Löscht einzelne Dateien aus dem Repository. Wird nur von Hand gestartet.
+# Nur für die KI gedacht, die diese Seiten pflegt. Siehe AGENTS.md.
+#
+# Sicherungen:
+# - Ohne das Bestätigungswort DELETE passiert nichts.
+# - Geschützte Dateien werden nie gelöscht (Liste unten).
+# - Ordner werden nie gelöscht, nur einzelne Dateien.
+# - Probelauf zeigt nur an, was gelöscht würde.
+
+name: Dateien löschen
+
+on:
+  workflow_dispatch:
+    inputs:
+      pfade:
+        description: "Zu löschende Dateien (Pfad ab Wurzel), eine pro Zeile oder mit Komma getrennt"
+        required: true
+        type: string
+      bestaetigung:
+        description: "Zum Bestätigen das Wort DELETE eintragen"
+        required: true
+        type: string
+      probelauf:
+        description: "Probelauf? true = nur anzeigen, nichts löschen"
+        required: false
+        default: "false"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dateien-loeschen
+  cancel-in-progress: false
+
+jobs:
+  loeschen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Anfrage prüfen
+        id: pruefen
+        env:
+          E_PFADE: ${{ inputs.pfade }}
+          E_BESTAETIGUNG: ${{ inputs.bestaetigung }}
+          E_PROBELAUF: ${{ inputs.probelauf }}
+        run: |
+          set -euo pipefail
+
+          probelauf="$(printf '%s' "$E_PROBELAUF" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
+          echo "probelauf=$probelauf" >> "$GITHUB_OUTPUT"
+
+          wort="$(printf '%s' "$E_BESTAETIGUNG" | tr -d '[:space:]' | tr '[:lower:]' '[:upper:]')"
+          case "$wort" in
+            DELETE|LÖSCHEN|LOESCHEN) ;;
+            *)
+              echo "::error::Bestätigung fehlt. Bitte in das Feld Bestätigung das Wort DELETE schreiben."
+              exit 1
+              ;;
+          esac
+
+          mapfile -t ROH < <(printf '%s\n' "$E_PFADE" | tr ',' '\n')
+          ZIELE=()
+          for p in "${ROH[@]}"; do
+            p="$(printf '%s' "$p" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+            if [ -n "$p" ]; then ZIELE+=("$p"); fi
+          done
+
+          if [ "${#ZIELE[@]}" -eq 0 ]; then
+            echo "::error::Es wurde kein Pfad angegeben."
+            exit 1
+          fi
+          if [ "${#ZIELE[@]}" -gt 20 ]; then
+            echo "::error::Mehr als 20 Dateien auf einmal sind nicht erlaubt."
+            exit 1
+          fi
+
+          # Diese Einträge werden nie gelöscht.
+          GESCHUETZT="CNAME AGENTS.md index.html .gitignore .github status-seiten-veröffentlichung"
+
+          FEHLER=0
+          TREFFER=()
+          for p in "${ZIELE[@]}"; do
+            case "$p" in
+              /*)
+                echo "::error::Pfad darf nicht mit / beginnen: $p"
+                FEHLER=1
+                continue
+                ;;
+              *..*)
+                echo "::error::Pfad darf kein .. enthalten: $p"
+                FEHLER=1
+                continue
+                ;;
+            esac
+
+            geschuetzt=0
+            for g in $GESCHUETZT; do
+              if [ "$p" = "$g" ] || [ "${p#"$g"/}" != "$p" ]; then
+                geschuetzt=1
+                break
+              fi
+            done
+            if [ "$geschuetzt" -eq 1 ]; then
+              echo "::error::Geschützt, wird nicht gelöscht: $p"
+              FEHLER=1
+              continue
+            fi
+
+            if [ -d "$p" ]; then
+              echo "::error::Ordner werden nicht gelöscht, nur einzelne Dateien: $p"
+              FEHLER=1
+              continue
+            fi
+
+            if [ ! -e "$p" ]; then
+              echo "::warning::Gibt es nicht, wird übersprungen: $p"
+              continue
+            fi
+
+            TREFFER+=("$p")
+          done
+
+          if [ "$FEHLER" -eq 1 ]; then
+            echo "::error::Abgebrochen. Es wurde nichts gelöscht."
+            exit 1
+          fi
+          if [ "${#TREFFER[@]}" -eq 0 ]; then
+            echo "::error::Keine der genannten Dateien ist vorhanden."
+            exit 1
+          fi
+
+          printf '%s\n' "${TREFFER[@]}" > "$RUNNER_TEMP/ziele.txt"
+
+          {
+            echo "## ${#TREFFER[@]} Datei(en)"
+            echo ""
+            for p in "${TREFFER[@]}"; do echo "- \`$p\`"; done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Probelauf
+        if: ${{ steps.pruefen.outputs.probelauf == 'true' }}
+        run: |
+          {
+            echo ""
+            echo "### Probelauf"
+            echo ""
+            echo "Es wurde nichts gelöscht. Zum Löschen denselben Lauf mit Probelauf = false starten."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Löschen und übernehmen
+        if: ${{ steps.pruefen.outputs.probelauf != 'true' }}
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          mapfile -t DATEIEN < "$RUNNER_TEMP/ziele.txt"
+          git rm --quiet -- "${DATEIEN[@]}"
+
+          anzahl="${#DATEIEN[@]}"
+          erste="${DATEIEN[0]}"
+          if [ "$anzahl" -eq 1 ]; then
+            titel="Gelöscht: $erste"
+          else
+            titel="Gelöscht: $anzahl Dateien, darunter $erste"
+          fi
+
+          {
+            printf '%s\n\n' "$titel"
+            printf 'Entfernte Dateien:\n'
+            for f in "${DATEIEN[@]}"; do printf -- '- %s\n' "$f"; done
+            printf '\nAusgelöst über den Workflow Dateien löschen.\n'
+          } > "$RUNNER_TEMP/nachricht.txt"
+
+          git commit --quiet --file "$RUNNER_TEMP/nachricht.txt"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+          {
+            echo ""
+            echo "### Übernommen"
+            echo ""
+            echo "Titel der Änderung: **$titel**"
+          } >> "$GITHUB_STEP_SUMMARY"

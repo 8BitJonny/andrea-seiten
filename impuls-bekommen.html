@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Impuls bekommen | Energie für Dich</title>
-<meta name="description" content="Zieh eine Impulskarte und nimm dir einen kleinen Gedanken und eine Übung für heute mit.">
+<meta name="description" content="Zieh eine Impulskarte und nimm Dir einen kleinen Gedanken und eine Übung für heute mit.">
 <style>
   :root {
     --wasser: #1f4e5f;
@@ -31,13 +31,12 @@
     padding: 2.5rem 1.25rem 3rem;
   }
   header { text-align: center; margin-bottom: 2rem; }
-  .kicker {
+  .andrea {
     font-family: "Inter", Arial, sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
     color: var(--wasser-hell);
-    margin: 0 0 0.5rem;
+    margin: 0 0 1rem;
   }
   h1 {
     font-size: clamp(1.9rem, 4.5vw, 2.6rem);
@@ -155,10 +154,41 @@
     text-align: center;
   }
   .hinweis p { margin: 0.4rem 0; }
+  .hinweis-titel {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--wasser);
+    margin: 0 0 0.45rem;
+  }
+  .termin {
+    display: inline-block;
+    margin-top: 1.1rem;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 0.85rem 1.9rem;
+    background: var(--wasser);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(31, 78, 95, 0.25);
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .termin:hover { background: var(--wasser-hell); }
+  .termin:active { transform: translateY(1px); }
+  .termin:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; }
+  .termin-hinweis {
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 0.82rem;
+    color: #5d6f76;
+    margin: 0.55rem 0 0;
+  }
+  .gruss { margin-top: 1.4rem; font-style: italic; color: #3d5159; }
+  .gruss strong { font-style: normal; color: var(--wasser); }
 
   @media (prefers-reduced-motion: reduce) {
     .karte.zieht { animation: none; }
-    button { transition: none; }
+    button, .termin { transition: none; }
   }
   @media (max-width: 420px) {
     .karte { padding: 1.5rem 1.2rem; min-height: 260px; }
@@ -169,9 +199,9 @@
 <body>
 <main class="wrap">
   <header>
-    <p class="kicker">Energie für Dich</p>
-    <h1>Deine Impulse<br>für<br>mehr Energie für Dich</h1>
-    <p class="lead">Atme einmal tief durch, konzentriere Dich auf eine Frage, die Dir gerade wichtig ist, und zieh dann eine Karte. Sie muss nicht perfekt passen. Oft zeigt gerade der unpassende Impuls etwas Neues.</p>
+    <p class="andrea">Andrea – unterwegs für mehr ENERGIE für DICH ❤️</p>
+    <h1>Zieh Deine nächste Karte<br>als Impuls</h1>
+    <p class="lead">Moin, schön, dass Du da bist. Atme einmal tief durch, denk an eine Frage, die Dir gerade wichtig ist – und zieh dann eine Karte. Sie muss nicht perfekt passen. Manchmal zeigt gerade der unpassende Impuls etwas Neues.</p>
   </header>
 
   <section class="stage" aria-live="polite">
@@ -185,8 +215,11 @@
   </section>
 
   <section class="hinweis">
-    <p>Du möchtest die Impulse nicht allein gehen?</p>
-    <p>Dann lass uns in einem Gespräch schauen, was Dich gerade bewegt.</p>
+    <p class="hinweis-titel">Möchtest Du Begleitung bei den nächsten Schritten?</p>
+    <p>Dann lass uns in Ruhe miteinander sprechen. Ich höre Dir zu, ohne dass Du etwas leisten oder können musst – und wir schauen gemeinsam, was Dich gerade bewegt und was Dir guttut.</p>
+    <a class="termin" href="https://www.studiobookr.com/fa-energie-fuer-dich-66130#/services?service=679985">Termin mit mir buchen</a>
+    <p class="termin-hinweis">Ein Gespräch, unverbindlich und in Deinem Tempo.</p>
+    <p class="gruss">Herzlich grüßt Dich<br><strong>Deine Andrea</strong></p>
   </section>
 </main>
 
@@ -243,73 +276,73 @@
       uebung: "Schreib auf, was Dich in dieser Woche überrascht oder berührt hat."
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
       titel: "Was ich jetzt brauche",
       frage: "Was brauche ich jetzt gerade wirklich?",
-      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
       label: "Mini-Tipp"
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
       titel: "Was sich stimmig anfühlt",
       frage: "Was fühlt sich heute stimmig an?",
-      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
       label: "Mini-Tipp"
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
       titel: "Was mir guttat",
       frage: "Was hat mir heute schon gut getan?",
-      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
       label: "Mini-Tipp"
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
       titel: "Mein Gefühl oder übernommen?",
       frage: "Ist das, was ich gerade spüre, meins – oder habe ich es übernommen?",
-      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
       label: "Mini-Tipp"
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
       titel: "Mein Akku-Stand",
       frage: "Wie voll ist mein Akku gerade auf einer Skala von 0 bis 10?",
-      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
       label: "Mini-Tipp"
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
       titel: "Das Bedürfnis dahinter",
       frage: "Welches Bedürfnis möchte sich hier gerade zeigen?",
-      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
       label: "Mini-Tipp"
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
       titel: "Bild und Ton",
       frage: "Stimmt mein Bild (mein inneres Gefühl) noch mit meinem Ton (meinem Handeln) überein?",
-      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
       label: "Mini-Tipp"
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
       titel: "Der Autopilot",
       frage: "In welchem Muster oder Autopiloten bin ich gerade unterwegs?",
-      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
       label: "Mini-Tipp"
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
       titel: "Der kleine Schritt",
       frage: "Welchen kleinen Schritt kann ich jetzt machen, um mich besser zu fühlen?",
-      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
       label: "Mini-Tipp"
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die dich im hektischen Alltag sofort wieder zu dir zurückholen können.",
+      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
       titel: "Loslassen",
       frage: "Was darf ich jetzt loslassen, um wieder bei mir anzukommen?",
-      uebung: "Schreib sie dir irgendwohin, wo du sie im Blick hast.",
+      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
       label: "Mini-Tipp"
     }
   ];
@@ -392,7 +425,7 @@
       nochmalBtn.hidden = false;
       nochmalBtn.focus();
       if (!statusEl.textContent.startsWith("Du hast")) {
-        statusEl.textContent = "Nimm dir einen Moment für diese Karte.";
+        statusEl.textContent = "Nimm Dir einen Moment für diese Karte.";
       }
       ziehenBtn.disabled = false;
     }, zeitpunkt);

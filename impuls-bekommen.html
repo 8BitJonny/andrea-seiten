@@ -101,6 +101,7 @@
   }
   .karte-uebung strong { color: var(--akzent); font-family: "Inter", Arial, sans-serif; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 0.25rem; }
   .platzhalter { color: #6b7d84; text-align: center; margin: 0; }
+  .karte-kategorie { font-family: "Inter", Arial, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--akzent); margin: 0 0 0.9rem; font-weight: 600; }
   .karte-vortext { font-size: 0.92rem; color: #4a6169; margin: 0 0 0.9rem; border-left: 3px solid var(--wind); padding-left: 0.7rem; }
 
   .karte.zieht { animation: einblenden 0.5s ease-out; }
@@ -226,129 +227,94 @@
 <script>
   const KARTEN = [
     {
-      titel: "Du trägst mehr, als Du zeigst",
-      frage: "Du hast schon so viel gemeistert, und Du stehst trotzdem jeden Tag wieder auf. Das ist beeindruckend.",
-      uebung: "Schreib Dir heute einen Satz auf, den Du Dir selbst gern sagen würdest."
+      kategorie: "Perspektivwechsel",
+      frage: "Wie würde Dein bester Freund diese Situation sehen, wenn er sie nur aus Deiner Erzählung kennt?",
+      uebung: "Schreib seinen Satz auf und lies ihn Dir laut vor."
     },
     {
-      titel: "Deine ehrliche Art",
-      frage: "Du hinterfragst Dich ehrlich, und dafür braucht es Mut und Tiefe.",
-      uebung: "Notiere eine Sache, auf die Du heute stolz bist, auch wenn sie klein wirkt."
+      kategorie: "Perspektivwechsel",
+      frage: "Was sähe ein Beobachter, der nichts über Deine Geschichte weiß?",
+      uebung: "Beschreibe die Szene in drei neutralen Sätzen."
     },
     {
-      titel: "Dein feines Gespür",
-      frage: "Du spürst, wie es anderen Menschen geht. Das macht Dich zu einer wertvollen Begleiterin.",
-      uebung: "Sag einer Person heute, was Du an ihr schätzt."
+      kategorie: "Perspektivwechsel",
+      frage: "Wenn Du in fünf Jahren auf heute zurückblickst: Was würdest Du Dir raten?",
+      uebung: "Schreib Dir diesen Rat auf einen Zettel und leg ihn in Dein Portemonnaie."
     },
     {
-      titel: "Gewachsen durch Krisen",
-      frage: "Schwere Zeiten haben Dich nicht kleiner gemacht. Sie haben Dich weiser und klarer werden lassen.",
-      uebung: "Erinnere Dich an eine Krise, die Du gemeistert hast. Was hat Dir damals geholfen?"
+      kategorie: "Perspektivwechsel",
+      frage: "Welche Frage würde Dein Vorbild Dir jetzt stellen?",
+      uebung: "Stell Dir diese Frage laut und hör auf die erste Antwort, die kommt."
     },
     {
-      titel: "Dein eigener Weg",
-      frage: "Du gehst Deinen Weg, auch wenn er nicht geradeaus verläuft. Das zeugt von Eigenständigkeit.",
-      uebung: "Feiere heute bewusst einen kleinen Schritt, den Du gegangen bist."
+      kategorie: "Perspektivwechsel",
+      frage: "Was wäre, wenn genau diese Situation etwas Richtiges für Deinen Weg ist?",
+      uebung: "Notiere eine Möglichkeit, die Du bisher übersehen hast."
     },
     {
-      titel: "Dein Blick für Möglichkeiten",
-      frage: "Du entdeckst Chancen, wo andere nur Hindernisse sehen. Das ist ein echtes Geschenk.",
-      uebung: "Finde heute in einer Schwierigkeit eine kleine Möglichkeit."
+      kategorie: "Perspektivwechsel",
+      frage: "Wie erlebt Dein Umfeld Dich gerade, ohne dass Du es Dir erklären musst?",
+      uebung: "Frag eine Person, der Du vertraust, wie sie Dich zurzeit erlebt."
     },
     {
-      titel: "Auf Dich ist Verlass",
-      frage: "Du hältst Wort, und Menschen können sich auf Dich verlassen. Das schafft Vertrauen.",
-      uebung: "Erzähl jemandem, was Dich für ihn oder sie verlässlich macht."
+      kategorie: "Impuls für Dein ❤️ Herz",
+      frage: "Was braucht Dein Herz heute, damit es sich weich anfühlt?",
+      uebung: "Lege eine Hand auf die Brust und atme dreimal langsam aus."
     },
     {
-      titel: "Die Erlaubnis zur Pause",
-      frage: "Du darfst Dir Pausen nehmen. Du hast sie Dir verdient, und sie machen Dich nicht schwächer.",
-      uebung: "Gönn Dir heute zehn Minuten ohne Leistungsanspruch."
+      kategorie: "Impuls für Dein ❤️ Herz",
+      frage: "Wofür schlägt Dein Herz gerade am lautesten?",
+      uebung: "Benenne es in einem Satz und spür nach, wie sich das anfühlt."
     },
     {
-      titel: "Dein Sinn für das Gute",
-      frage: "Du erkennst, was gut ist, und dadurch wird Dein Leben reicher.",
-      uebung: "Notiere drei Dinge, die Dir in dieser Woche gutgetan haben."
+      kategorie: "Impuls für Dein ❤️ Herz",
+      frage: "Wem möchtest Du heute mit offenem Herzen begegnen?",
+      uebung: "Schick einer Person einen Gruß, ganz ohne Anlass."
     },
     {
-      titel: "Deine Lernfreude",
-      frage: "Du bist neugierig und lernst aus jeder Erfahrung. Diese Offenheit ist eine große Stärke.",
-      uebung: "Schreib auf, was Dich in dieser Woche überrascht oder berührt hat."
+      kategorie: "Impuls für Dein ❤️ Herz",
+      frage: "Wo darf Dein Herz gerade ein bisschen mehr Nähe zulassen?",
+      uebung: "Verabrede Dich mit jemandem, bei dem Du Dich ganz so zeigen kannst, wie Du bist."
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
-      titel: "Was ich jetzt brauche",
-      frage: "Was brauche ich jetzt gerade wirklich?",
-      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
-      label: "Mini-Tipp"
+      kategorie: "Impuls für Dein ❤️ Herz",
+      frage: "Was würde Dein Herz sagen, wenn Dir jemand ganz aufmerksam zuhört?",
+      uebung: "Schreib es auf, ohne es zu bewerten."
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
-      titel: "Was sich stimmig anfühlt",
-      frage: "Was fühlt sich heute stimmig an?",
-      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
-      label: "Mini-Tipp"
+      kategorie: "Impuls für Dein ❤️ Herz",
+      frage: "Welche kleine Freude hast Du in den letzten Tagen übersehen?",
+      uebung: "Gönn Dir heute eine Freude, die nur für Dich ist."
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
-      titel: "Was mir guttat",
-      frage: "Was hat mir heute schon gut getan?",
-      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
-      label: "Mini-Tipp"
+      kategorie: "Seelenstreichler",
+      frage: "Du darfst heute langsamer sein. Dein Tempo ist richtig.",
+      uebung: "Streich Dir einmal bewusst über den Arm und sag leise: Ich bin da."
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
-      titel: "Mein Gefühl oder übernommen?",
-      frage: "Ist das, was ich gerade spüre, meins – oder habe ich es übernommen?",
-      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
-      label: "Mini-Tipp"
+      kategorie: "Seelenstreichler",
+      frage: "Du musst nicht alles allein tragen. Wer darf Dir heute etwas abnehmen?",
+      uebung: "Bitte eine Person um eine kleine Unterstützung."
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
-      titel: "Mein Akku-Stand",
-      frage: "Wie voll ist mein Akku gerade auf einer Skala von 0 bis 10?",
-      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
-      label: "Mini-Tipp"
+      kategorie: "Seelenstreichler",
+      frage: "Du hast heute schon mehr geschafft, als Du Dir zugestehst. Was war das?",
+      uebung: "Schreib drei Dinge auf, die heute gelungen sind."
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
-      titel: "Das Bedürfnis dahinter",
-      frage: "Welches Bedürfnis möchte sich hier gerade zeigen?",
-      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
-      label: "Mini-Tipp"
+      kategorie: "Seelenstreichler",
+      frage: "Dein Körper hat viel für Dich getan. Wie danke ich ihm heute?",
+      uebung: "Trink ein Glas Wasser ganz bewusst und spür es."
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
-      titel: "Bild und Ton",
-      frage: "Stimmt mein Bild (mein inneres Gefühl) noch mit meinem Ton (meinem Handeln) überein?",
-      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
-      label: "Mini-Tipp"
+      kategorie: "Seelenstreichler",
+      frage: "Du darfst müde sein und trotzdem wertvoll. Was tut Dir jetzt gut?",
+      uebung: "Leg das Handy für zehn Minuten weg."
     },
     {
-      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
-      titel: "Der Autopilot",
-      frage: "In welchem Muster oder Autopiloten bin ich gerade unterwegs?",
-      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
-      label: "Mini-Tipp"
-    },
-    {
-      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
-      titel: "Der kleine Schritt",
-      frage: "Welchen kleinen Schritt kann ich jetzt machen, um mich besser zu fühlen?",
-      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
-      label: "Mini-Tipp"
-    },
-    {
-      vortext: "Powerfragen sind wie kleine Anker, die Dich im hektischen Alltag sofort wieder zu Dir zurückholen können.",
-      titel: "Loslassen",
-      frage: "Was darf ich jetzt loslassen, um wieder bei mir anzukommen?",
-      uebung: "Schreib sie Dir irgendwohin, wo Du sie im Blick hast.",
-      label: "Mini-Tipp"
-    },
-    {
-      titel: "Die Reise als Geschenk",
-      frage: "Es gibt nicht den einen Zielort. Die Reise ist das Geschenk und Wunder.",
-      uebung: "Notiere einen Moment dieser Woche, den Du unterwegs erlebt hast."
+      kategorie: "Seelenstreichler",
+      frage: "Wo darfst Du heute mit Dir selbst etwas weicher sein?",
+      uebung: "Sprich mit Dir so, wie Du mit einer guten Freundin sprechen würdest."
     }
   ];
 
@@ -380,40 +346,29 @@
     return stapel.shift();
   }
 
-  function zeigeKarte(index, nummer) {
+  function zeigeKarte(index) {
     const k = KARTEN[index];
     karteEl.innerHTML = "";
     karteEl.classList.remove("zieht");
     void karteEl.offsetWidth;
     karteEl.classList.add("zieht");
 
-    const nr = document.createElement("p");
-    nr.className = "karte-nr";
-    nr.textContent = "Karte " + nummer + " von " + KARTEN.length;
+    const kat = document.createElement("p");
+    kat.className = "karte-kategorie";
+    kat.textContent = k.kategorie;
 
-    const titel = document.createElement("h2");
-    titel.className = "karte-titel";
-    titel.textContent = k.titel;
-
-    const frage = document.createElement("p");
-    frage.className = "karte-frage";
+    const frage = document.createElement("h2");
+    frage.className = "karte-titel";
     frage.textContent = k.frage;
 
     const uebung = document.createElement("p");
     uebung.className = "karte-uebung";
     const label = document.createElement("strong");
-    label.textContent = k.label || "Übung für heute";
+    label.textContent = "Übung für heute";
     uebung.appendChild(label);
     uebung.appendChild(document.createTextNode(k.uebung));
 
-    if (k.vortext) {
-      const vt = document.createElement("p");
-      vt.className = "karte-vortext";
-      vt.textContent = k.vortext;
-      karteEl.append(nr, vt, titel, frage, uebung);
-    } else {
-      karteEl.append(nr, titel, frage, uebung);
-    }
+    karteEl.append(kat, frage, uebung);
     letzteIndex = index;
   }
 
